@@ -5,6 +5,8 @@
 
 - 배포 주소: https://ladder-game-nu.vercel.app
 
+![사다리타기 게임 결과 화면](https://raw.githubusercontent.com/Jeong-sfeel/ladder-game/main/docs/screenshot.jpg)
+
 ## 주요 기능
 
 - 참여 인원수 입력 (2명 ~ 10명)
