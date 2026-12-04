@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 사다리타기 게임</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="background-decoration decoration-1"></div>
+    <div class="background-decoration decoration-2"></div>
+
+    <main class="container">
+        <header>
+            <h1>🎉 사다리타기 게임</h1>
+            <p>참여자를 입력하고, 사다리를 타서 결과를 확인하세요!</p>
+        </header>
+
+        <!-- 설정 화면 -->
+        <section id="setupSection" class="card">
+            <div class="input-group">
+                <label for="participantCount">참여 인원수</label>
+                <div class="count-row">
+                    <input type="number" id="participantCount" min="2" max="10" value="4">
+                    <button id="createNameInputsBtn" class="primary-btn">
+                        이름 입력 만들기
+                    </button>
+                </div>
+                <small>2명부터 최대 10명까지 가능합니다.</small>
+            </div>
+
+            <div id="nameInputArea" class="name-input-area"></div>
+
+            <div class="button-area">
+                <button id="startGameBtn" class="start-btn" disabled>
+                    🚀 사다리 생성하기
+                </button>
+            </div>
+        </section>
+
+        <!-- 게임 화면 -->
+        <section id="gameSection" class="game-section hidden">
+            <div class="game-top">
+                <h2>사다리 결과</h2>
+                <button id="resetBtn" class="reset-btn">↻ 처음부터 다시하기</button>
+            </div>
+
+            <div class="instruction">
+                위쪽의 참여자 이름을 클릭하면 사다리타기가 시작됩니다.
+            </div>
+
+            <div class="ladder-wrapper">
+                <div id="topNames" class="top-names"></div>
+
+                <div class="canvas-box">
+                    <canvas id="ladderCanvas"></canvas>
+                </div>
+
+                <div id="bottomResults" class="bottom-results"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 결과 팝업 -->
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+
+        <div class="modal-content">
+            <button id="closeModalBtn" class="close-btn">&times;</button>
+
+            <div class="celebration-image">
+                <div class="star star-1">✨</div>
+                <div class="star star-2">⭐</div>
+                <div class="star star-3">✨</div>
+                <div class="trophy">🏆</div>
+            </div>
+
+            <h2>최종 결과 발표!</h2>
+            <p id="modalResultText" class="modal-result-text"></p>
+
+            <div class="result-message">
+                🎊 축하합니다! 결과가 결정되었습니다. 🎊
+            </div>
+
+            <button id="confirmBtn" class="primary-btn modal-confirm-btn">
+                확인
+            </button>
+        </div>
+
+        <div id="confettiContainer" class="confetti-container"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

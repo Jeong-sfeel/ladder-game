@@ -1,0 +1,16 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Vercel
+.vercel/
+
+# 환경 변수·비밀 정보
+.env
+.env.*
+
+# OS
+Thumbs.db
+.DS_Store
