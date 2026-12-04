@@ -554,6 +554,11 @@ function createConfetti() {
 
 /* 처음으로 돌아가기 */
 function resetGame() {
+    // 공이 내려가는 중에 초기화하면 이전 애니메이션이 새 게임을 망가뜨리므로 무시한다.
+    if (isAnimating) {
+        return;
+    }
+
     gameSection.classList.add("hidden");
     setupSection.classList.remove("hidden");
 
